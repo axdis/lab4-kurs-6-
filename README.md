@@ -14,9 +14,9 @@
 
 ## Ссылки после публикации
 
-- Интерфейс: `https://ВАШ_ЛОГИН.github.io/ИМЯ_РЕПОЗИТОРИЯ/`
-- Документация: `https://ВАШ_ЛОГИН.github.io/ИМЯ_РЕПОЗИТОРИЯ/docs/`
-- Docker image: `ghcr.io/ВАШ_ЛОГИН/product-compare:latest`
+- Интерфейс: `https://axdis.github.io/lab4-kurs-6-/`
+- Документация: `https://axdis.github.io/lab4-kurs-6-/docs/`
+- Docker image: `ghcr.io/axdis/product-compare:latest`
 
 Замените примеры на свои ссылки после создания репозитория.
 
@@ -39,13 +39,13 @@ npm start
 
 ## Запуск в Docker
 
-Имя образа: `ghcr.io/ВАШ_ЛОГИН/product-compare:latest`
+Имя образа: `ghcr.io/axdis/product-compare:latest`
 
 После публикации образа в GHCR его можно скачать без авторизации, если пакет имеет публичную видимость:
 
 ```bash
-docker pull ghcr.io/ВАШ_ЛОГИН/product-compare:latest
-docker run --name product-compare -p 3000:3000 ghcr.io/ВАШ_ЛОГИН/product-compare:latest
+docker pull ghcr.io/axdis/product-compare:latest
+docker run --name product-compare -p 3000:3000 ghcr.io/axdis/product-compare:latest
 ```
 
 Откройте `http://localhost:3000`. В поле адреса сервера укажите `http://localhost:3000`.
@@ -103,7 +103,7 @@ npm run check  # все проверки вместе
 5. Сделайте push в основную ветку. Дождитесь успешного workflow **Publish Pages and Docker**.
 6. В GitHub откройте **Packages** → `product-compare` → **Package settings** и установите **Change visibility → Public**. Это важно: именно публичная видимость позволяет преподавателю скачать образ без авторизации.
 7. В **Settings → General → Social preview / Website** (поле Website в блоке About на главной странице репозитория) укажите URL опубликованного интерфейса. Включите отображение Website.
-8. В README замените `ВАШ_ЛОГИН` и `ИМЯ_РЕПОЗИТОРИЯ` реальными значениями.
+8. В README замените `axdis` и `lab4-kurs-6-` реальными значениями.
 
 ## Что показать на защите
 
