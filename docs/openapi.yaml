@@ -1,0 +1,152 @@
+openapi: 3.0.3
+info:
+  title: Product Compare API
+  version: 1.0.0
+  description: API для хранения товаров, пользовательских критериев и сравнения оценок.
+servers:
+  - url: http://localhost:3000
+    description: Локальный сервер
+paths:
+  /health:
+    get:
+      summary: Проверка доступности сервера
+      responses:
+        '200':
+          description: Сервер работает
+  /api/products:
+    get:
+      summary: Получить список товаров
+      responses:
+        '200':
+          description: Массив товаров
+    post:
+      summary: Создать товар
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductInput'
+      responses:
+        '201':
+          description: Товар создан
+        '400':
+          description: Некорректные данные
+  /api/products/{id}:
+    delete:
+      summary: Удалить товар
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Товар удалён
+        '404':
+          description: Товар не найден
+  /api/criteria:
+    get:
+      summary: Получить критерии
+      responses:
+        '200':
+          description: Массив критериев
+    post:
+      summary: Создать критерий с весом
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CriterionInput'
+      responses:
+        '201':
+          description: Критерий создан
+        '400':
+          description: Некорректные данные
+  /api/criteria/{id}:
+    delete:
+      summary: Удалить критерий и оценки по нему
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Критерий удалён
+        '404':
+          description: Критерий не найден
+  /api/products/{id}/ratings:
+    put:
+      summary: Установить оценку товара по критерию
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [criterionId, score]
+              properties:
+                criterionId:
+                  type: string
+                score:
+                  type: integer
+                  minimum: 1
+                  maximum: 10
+      responses:
+        '200':
+          description: Оценка сохранена
+        '400':
+          description: Некорректная оценка или критерий
+        '404':
+          description: Товар не найден
+  /api/compare:
+    get:
+      summary: Сравнить два или более товара
+      parameters:
+        - in: query
+          name: ids
+          required: true
+          description: ID товаров через запятую
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Критерии, товары и средневзвешенные оценки
+        '400':
+          description: Нужно указать минимум два товара
+        '404':
+          description: Товар не найден
+components:
+  schemas:
+    ProductInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        price:
+          type: number
+          minimum: 0
+        description:
+          type: string
+    CriterionInput:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        weight:
+          type: number
+          exclusiveMinimum: 0
